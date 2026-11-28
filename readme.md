@@ -1,11 +1,13 @@
 # dotfiles
 
-Bellow you can find the configs I'm using for my current OpenSuse system.
+Configurations for my linux builds over the years.
 
-This time, it is inspired by _Mad Max: Fury Road_, as you can see by the wallpaper and color pallete. Keep in mind its still an ongoing project (that will probably be deprecated before it is finished xD).
+## Legacy
+At this point I've discarded a lot of previous builds but I've kept them in separate branches:
+- [configs 2021 (mostly trash)](https://github.com/TeimasTeimoso/dotfiles/tree/configs2021)
+- [older files (bspwm on kubuntu)](https://github.com/TeimasTeimoso/dotfiles/tree/old-dotfiles)
+- [bspwm (on ubuntu)](https://github.com/TeimasTeimoso/dotfiles/tree/bspwm)
+- [madmax themed (hyprland on opensuse)](https://github.com/TeimasTeimoso/dotfiles/tree/madmax-theme-suse)
 
-Most of the configs so far have been either created or adapted by me. Shout out to [@sejjy](https://github.com/sejjy) for the [mechabar](https://github.com/sejjy/mechabar).
-
-The gif bellow illustrates the appeareance of the environment currently
-![demo](images/demo.gif)
+I find it quite amusing to go through the files and see how the configurations have evolved and the different _readme_ checkpoints.
 

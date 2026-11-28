@@ -15,20 +15,20 @@ ESSENTIALS=(
     htop
     fastfetch
     kitty
-    sway
-    swaylock-effects
-    swayidle
-    swaybg
+    hyprland
+    hyprlock
+    hypridle
+    hyprpaper
+    hyprlauncher
+    waybar
     grim
     slurp
-    rofi
     flatpak
     dunst
-    waybar
     brightnessctl
     playerctl
     libnotify
-    xdg-desktop-portal-wlr
+    xdg-desktop-portal-hyprland
 )
 
 DEVELOPMENT_TOOLS=(
@@ -99,13 +99,14 @@ gpgkey=https://packages.microsoft.com/keys/microsoft.asc
 EOF
 fi
 
-if [[ " ${ESSENTIALS[*]} " == *" swaylock-effects "* ]]; then
-    sudo dnf copr enable -y eddsalkield/swaylock-effects
+if [[ " ${ESSENTIALS[*]} " == *" hyprland "* ]]; then
+    echo "Enabling the Hyprland COPR..."
+    sudo dnf copr enable -y lionheartp/Hyprland
 fi
 
 # Installing packages
 echo "Installing essential packages..."
-sudo dnf install -y --refresh --exclude=foot "${ESSENTIALS[@]}"
+sudo dnf install -y --refresh --setopt=install_weak_deps=False --exclude=foot "${ESSENTIALS[@]}"
 check_installed rpm "${ESSENTIALS[@]}"
 
 echo "Installing development tools..."

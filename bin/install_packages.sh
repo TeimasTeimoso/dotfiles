@@ -16,7 +16,7 @@ ESSENTIALS=(
     fastfetch
     kitty
     sway
-    swaylock
+    swaylock-effects
     swayidle
     swaybg
     grim
@@ -88,8 +88,8 @@ if ! dnf repolist --enabled | awk 'NR > 1 {print $1}' | grep -Fxq code; then
         echo "The VS Code repository file exists but the code repository is not enabled. Enable it before continuing." >&2
         exit 1
     fi
-    sudo -A rpm --import https://packages.microsoft.com/keys/microsoft.asc
-    sudo -A tee /etc/yum.repos.d/vscode.repo >/dev/null <<'EOF'
+    sudo rpm --import https://packages.microsoft.com/keys/microsoft.asc
+    sudo tee /etc/yum.repos.d/vscode.repo >/dev/null <<'EOF'
 [code]
 name=Visual Studio Code
 baseurl=https://packages.microsoft.com/yumrepos/vscode
@@ -99,13 +99,17 @@ gpgkey=https://packages.microsoft.com/keys/microsoft.asc
 EOF
 fi
 
+if [[ " ${ESSENTIALS[*]} " == *" swaylock-effects "* ]]; then
+    sudo dnf copr enable -y eddsalkield/swaylock-effects
+fi
+
 # Installing packages
 echo "Installing essential packages..."
-sudo -A dnf install -y --refresh "${ESSENTIALS[@]}"
+sudo dnf install -y --refresh --exclude=foot "${ESSENTIALS[@]}"
 check_installed rpm "${ESSENTIALS[@]}"
 
 echo "Installing development tools..."
-sudo -A dnf install -y "${DEVELOPMENT_TOOLS[@]}"
+sudo dnf install -y "${DEVELOPMENT_TOOLS[@]}"
 check_installed rpm "${DEVELOPMENT_TOOLS[@]}"
 
 # Adding Flatpak repos and installing Flatpak apps

@@ -20,6 +20,7 @@ ESSENTIALS=(
     hypridle
     hyprpaper
     hyprlauncher
+    hyprland-guiutils
     waybar
     grim
     slurp

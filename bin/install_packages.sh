@@ -1,9 +1,9 @@
-#!/bin/sh
+#!/bin/bash
 
 # Author: Ruben Teimas (@TeimasTeimoso)
 
-# Install essential packages for a my OpenSUSE setup
-set -e
+# Install essential packages for my Fedora setup
+set -euo pipefail
 
 ########################### Variables ##########################
 
@@ -13,38 +13,35 @@ ESSENTIALS=(
     wget
     zsh
     htop
-    neofetch
-    opi
-    spotify-easyrpm
+    fastfetch
     kitty
-    hyprland
-    hyprland-devel
-    hyprland-qtutils
-    hyprpolkitagent
-    hyprlock
-    hyprshot
-    rofi-wayland
+    sway
+    swaylock
+    swayidle
+    swaybg
+    grim
+    slurp
+    rofi
     flatpak
     dunst
     waybar
-    hyprpaper
     brightnessctl
     playerctl
-    libnotify-tools
-    xdg-desktop-portal-hyprland
+    libnotify
+    xdg-desktop-portal-wlr
 )
 
 DEVELOPMENT_TOOLS=(
     gcc
     code
-    docker
-    docker-compose
-    go
+    podman
+    podman-compose
+    golang
 )
 
-declare -A FLATPAK_REPOS=(
-    ["Bitwarden"]="com.bitwarden.desktop"
-
+FLATPAK_APPS=(
+    com.bitwarden.desktop
+    com.spotify.Client
 )
 
 ########################## Functions ##########################
@@ -53,59 +50,76 @@ check_installed() {
     echo "🔍 Verifying installed packages:"
     local type="$1"
     shift
-    local pkgs=("$@")
-    for pkg in "${pkgs[@]}"; do
+    local pkg
+    local missing=0
+    for pkg in "$@"; do
         if [ "$type" = "rpm" ]; then
-            if rpm -q "$pkg" &>/dev/null; then
+            if rpm -q --whatprovides "$pkg" >/dev/null 2>&1; then
                 echo "✅ $pkg is installed"
             else
                 echo "❌ $pkg is NOT installed"
+                missing=1
             fi
         elif [ "$type" = "flatpak" ]; then
-            if flatpak list --app | grep -qw "$pkg"; then
+            if flatpak info --user "$pkg" >/dev/null 2>&1; then
                 echo "✅ $pkg is installed"
             else
                 echo "❌ $pkg is NOT installed"
+                missing=1
             fi
         else
             echo "Unknown package type: $type"
             return 1
         fi
     done
+    return "$missing"
 }
 
 ########################## main ################################
 
-# Setting up VSCode repo
-echo "Adding Visual Studio Code Repo..."
-rpm --import https://packages.microsoft.com/keys/microsoft.asc
-if ! zypper lr | grep -qw vscode; then
-    zypper addrepo https://packages.microsoft.com/yumrepos/vscode vscode
-else
-    echo "VSCode repo already exists, skipping."
+if [ "$EUID" -eq 0 ]; then
+    echo "Run this script as your regular user, not root." >&2
+    exit 1
 fi
-zypper refresh
+
+echo "Setting up the Visual Studio Code repository..."
+if ! dnf repolist --enabled | awk 'NR > 1 {print $1}' | grep -Fxq code; then
+    if [ -e /etc/yum.repos.d/vscode.repo ]; then
+        echo "The VS Code repository file exists but the code repository is not enabled. Enable it before continuing." >&2
+        exit 1
+    fi
+    sudo -A rpm --import https://packages.microsoft.com/keys/microsoft.asc
+    sudo -A tee /etc/yum.repos.d/vscode.repo >/dev/null <<'EOF'
+[code]
+name=Visual Studio Code
+baseurl=https://packages.microsoft.com/yumrepos/vscode
+enabled=1
+gpgcheck=1
+gpgkey=https://packages.microsoft.com/keys/microsoft.asc
+EOF
+fi
 
 # Installing packages
 echo "Installing essential packages..."
-zypper in -y "${ESSENTIALS[@]}"
+sudo -A dnf install -y --refresh "${ESSENTIALS[@]}"
 check_installed rpm "${ESSENTIALS[@]}"
 
 echo "Installing development tools..."
-zypper in -y "${DEVELOPMENT_TOOLS[@]}"
+sudo -A dnf install -y "${DEVELOPMENT_TOOLS[@]}"
 check_installed rpm "${DEVELOPMENT_TOOLS[@]}"
 
 # Adding Flatpak repos and installing Flatpak apps
 echo "Setting up Flatpak repositories and installing applications..."
-flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
-for repo in "${!FLATPAK_REPOS[@]}"; do
-    echo "Adding Flatpak repository for $repo..."
-    flatpak install -y flathub "${FLATPAK_REPOS[$repo]}"
-done
-check_installed flatpak "${FLATPAK_REPOS[@]}"
+flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+flatpak install --user -y flathub "${FLATPAK_APPS[@]}"
+check_installed flatpak "${FLATPAK_APPS[@]}"
 
-
-echo "Installing Oh-my-zsh..."
-sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
+if [ -d "${ZSH:-$HOME/.oh-my-zsh}" ]; then
+    echo "Oh My Zsh is already installed, skipping."
+else
+    echo "Installing Oh My Zsh..."
+    installer=$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)
+    RUNZSH=no CHSH=no KEEP_ZSHRC=yes sh -c "$installer" "" --unattended
+fi
 
 echo "Package installation completed successfully!"

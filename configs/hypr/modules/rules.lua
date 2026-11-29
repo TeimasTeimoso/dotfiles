@@ -52,7 +52,7 @@ hl.window_rule({
 
 hl.window_rule({
     name  = "code-workspace",
-    match = { class = "(?i)^code$" },
+    match = { class = "(?i)^(code|com[.]microsoft[.]vscode)$" },
 
     workspace = "3",
 })

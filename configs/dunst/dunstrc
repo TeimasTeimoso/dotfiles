@@ -1,0 +1,33 @@
+[global]
+    font = Space Grotesk Bold 11
+    width = 340
+    height = (0, 300)
+    origin = top-right
+    offset = (10, 50)
+    padding = 12
+    horizontal_padding = 12
+    frame_width = 2
+    separator_height = 2
+    separator_color = frame
+    corner_radius = 10
+    icon_position = left
+    markup = full
+    format = "<b>%s</b>\n%b"
+
+[urgency_low]
+    background = "#1c292c"
+    foreground = "#d5e0d7"
+    frame_color = "#657e7d"
+    timeout = 10
+
+[urgency_normal]
+    background = "#1c292c"
+    foreground = "#e9eee2"
+    frame_color = "#94b1aa"
+    timeout = 10
+
+[urgency_critical]
+    background = "#302524"
+    foreground = "#f2e7dc"
+    frame_color = "#a85c4e"
+    timeout = 0

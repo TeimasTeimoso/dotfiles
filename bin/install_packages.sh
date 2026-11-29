@@ -129,7 +129,7 @@ if [ -d "${ZSH:-$HOME/.oh-my-zsh}" ]; then
 else
     echo "Installing Oh My Zsh..."
     installer=$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)
-    RUNZSH=no CHSH=no KEEP_ZSHRC=yes sh -c "$installer" "" --unattended
+    RUNZSH=no CHSH=yes KEEP_ZSHRC=yes sh -c "$installer" ""
 fi
 
 echo "Package installation completed successfully!"

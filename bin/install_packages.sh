@@ -14,6 +14,7 @@ ESSENTIALS=(
     zsh
     htop
     fastfetch
+    fontconfig
     nmtui
     kitty
     hyprland

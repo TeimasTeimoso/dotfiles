@@ -3,6 +3,12 @@
 --------------------------------
 
 -- See https://wiki.hypr.land/configuring/core/rules/
+hl.layer_rule({
+    name = "instant-hyprlauncher",
+    match = { namespace = "^hyprlauncher$" },
+    no_anim = true,
+})
+
 local suppressMaximizeRule = hl.window_rule({
     -- Ignore maximize requests from all apps. You'll probably like this.
     name  = "suppress-maximize-events",

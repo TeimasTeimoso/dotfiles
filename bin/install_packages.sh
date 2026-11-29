@@ -14,6 +14,7 @@ ESSENTIALS=(
     zsh
     htop
     fastfetch
+    nmtui
     kitty
     hyprland
     hyprlock
@@ -21,6 +22,7 @@ ESSENTIALS=(
     hyprpaper
     hyprlauncher
     hyprland-guiutils
+    swayosd
     waybar
     grim
     slurp
@@ -103,6 +105,7 @@ fi
 if [[ " ${ESSENTIALS[*]} " == *" hyprland "* ]]; then
     echo "Enabling the Hyprland COPR..."
     sudo dnf copr enable -y lionheartp/Hyprland
+    sudo dnf copr enable erikreider/swayosd
 fi
 
 # Installing packages

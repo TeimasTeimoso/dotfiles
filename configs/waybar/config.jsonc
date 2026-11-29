@@ -20,7 +20,7 @@
     ],
     // Modules configuration
     "hyprland/workspaces": {
-        "format": "{icon}",
+        "format": "{name} : {icon}",
             "on-click": "activate",
             "sort-by-number": true,
             "format-icons": {

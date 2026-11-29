@@ -4,7 +4,9 @@
 -- See https://wiki.hypr.land/configuring/core/autostart/
 
 hl.on("hyprland.start", function ()
+    hl.exec_cmd("waybar")
     hl.exec_cmd("hyprpaper")
+    hl.exec_cmd("swayosd-server")
 end)
 
 -- Autostart necessary processes (like notifications daemons, status bars, etc.)

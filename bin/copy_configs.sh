@@ -19,7 +19,7 @@ echo "Copying configuration folders from $CONFIGS_DIR to $TARGET_DIR"
 for folder in "$CONFIGS_DIR"/*; do
     if [ -d "$folder" ]; then
         folder_name=$(basename "$folder")
-        if [ "$folder_name" = "applications" ]; then
+        if [ "$folder_name" = "applications" ] || [ "$folder_name" = "spicetify" ]; then
             continue
         fi
         target_folder="$TARGET_DIR/$folder_name"

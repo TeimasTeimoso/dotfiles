@@ -26,6 +26,13 @@ fc-cache -f "$FONT_DIR"
 echo "Copying configuration files..."
 bash bin/copy_configs.sh configs
 
+if [ -f "$HOME/.var/app/com.spotify.Client/config/spotify/prefs" ]; then
+    echo "Configuring Spicetify..."
+    bash bin/configure_spicetify.sh
+else
+    echo "Open Spotify and log in, then run bash bin/configure_spicetify.sh to apply the theme."
+fi
+
 echo "Copying wallpapers..."
 mkdir -p "$HOME/Pictures"
 cp -R images/wallpapers "$HOME/Pictures/"

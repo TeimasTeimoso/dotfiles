@@ -1,0 +1,21 @@
+:root {
+    font-family: "Space Grotesk", sans-serif;
+}
+
+.main-topBar-overlay {
+    background-color: var(--spice-main);
+}
+
+.main-entityHeader-backgroundColor,
+.main-actionBarBackground-background {
+    background-color: var(--spice-main) !important;
+}
+
+.main-entityHeader-overlay {
+    background-image: linear-gradient(transparent, var(--spice-main)) !important;
+}
+
+.main-trackList-trackListRow.main-trackList-active .main-trackList-rowTitle,
+.main-trackList-trackListRow.main-trackList-active .main-trackList-rowMarker {
+    color: var(--spice-button);
+}

@@ -27,6 +27,8 @@ ESSENTIALS=(
     waybar
     grim
     slurp
+    wl-clipboard
+    hyprshot
     flatpak
     dunst
     brightnessctl
@@ -46,6 +48,7 @@ DEVELOPMENT_TOOLS=(
 FLATPAK_APPS=(
     com.bitwarden.desktop
     com.spotify.Client
+    io.github.seadve.Kooha
 )
 
 ########################## Functions ##########################
@@ -123,6 +126,9 @@ echo "Setting up Flatpak repositories and installing applications..."
 flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
 flatpak install --user -y flathub "${FLATPAK_APPS[@]}"
 check_installed flatpak "${FLATPAK_APPS[@]}"
+
+echo "Installing Spicetify..."
+bash "$(dirname "$0")/install_spicetify.sh"
 
 if [ -d "${ZSH:-$HOME/.oh-my-zsh}" ]; then
     echo "Oh My Zsh is already installed, skipping."

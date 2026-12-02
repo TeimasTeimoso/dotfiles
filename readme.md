@@ -1,6 +1,8 @@
 # dotfiles
 
-Configurations for my linux builds over the years.
+Configurations for my linux build: currently Fedora with Hyprland.
+
+![Desktop preview](images/sample.webp)
 
 ## Legacy
 At this point I've discarded a lot of previous builds but I've kept them in separate branches:
